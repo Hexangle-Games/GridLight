@@ -103,7 +103,7 @@ public class Player : MonoBehaviour
         sprintCooldown = Mathf.Clamp(sprintCooldown, 0f, 3f);
 
         Vector3 cameraPosition = cameraTransform.localPosition;
-        Vector3 targetPosition = new(cameraPosition.x, 0.6666667f - (sprinting ? 0.2f : 0f), cameraPosition.z);
+        Vector3 targetPosition = new(cameraPosition.x, (body.position.y - 1.3333333f) - (sprinting ? 0.2f : 0f), cameraPosition.z);
         cameraTransform.localPosition = Vector3.MoveTowards(cameraPosition, targetPosition, 4 * Time.deltaTime);;
     }
 }
