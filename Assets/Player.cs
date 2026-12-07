@@ -10,13 +10,13 @@ public class Player : MonoBehaviour
     private Transform cameraTransform;
     private float cameraPitch = 0;
     private float lookSensitivity = 0.3f;
-    private bool shouldSprint = false;
-    [SerializeField] private float stamina = 5.0f;
+    private bool sprintButtonPressed = false;
+    [SerializeField] private float stamina = 3.0f;
     [SerializeField] private float sprintCooldown = 0.0f;
     [SerializeField] private float walkSpeed = 10.0f;
     [SerializeField] private float sprintSpeed = 20.0f;
-    [SerializeField] private float moveSpeed = 7.0f;
-    [SerializeField] private float jumpSpeed = 6.0f;
+    [SerializeField] private float moveSpeed = 10.0f;
+    [SerializeField] private float jumpSpeed = 10.0f;
 
     private Func<bool> isGrounded;
     private Vector2 moveInput;
@@ -67,7 +67,7 @@ public class Player : MonoBehaviour
 
     public void OnSprint(InputValue value)
     {
-        shouldSprint = value.isPressed && moveInput.sqrMagnitude > 0.01f && isGrounded();
+        sprintButtonPressed = value.isPressed && moveInput.sqrMagnitude > 0.01f && isGrounded();
     }
 
 
@@ -82,29 +82,28 @@ public class Player : MonoBehaviour
         velocity.z = direction.z * moveSpeed;
 
         body.linearVelocity = velocity;
+        body.AddForce(Physics.gravity * 2, ForceMode.Acceleration);
     }
 
     private void handleSprint()
     {
-        bool sprinting = shouldSprint && stamina > 0 && sprintCooldown <= 0f;
+        bool sprinting = sprintButtonPressed && stamina > 0 && sprintCooldown <= 0f;
         if (sprinting)
         {
             moveSpeed = sprintSpeed;
-            stamina -= Time.fixedDeltaTime;
+            stamina -= Time.deltaTime;
         } else
         {
             sprintCooldown = 3 - stamina;
             moveSpeed = walkSpeed;
-            stamina += Time.fixedDeltaTime;
-            sprintCooldown -= Time.fixedDeltaTime;
-            if (sprintCooldown <= 0) sprintCooldown = 0f;
+            stamina += Time.deltaTime;
+            sprintCooldown -= Time.deltaTime;
         }
         stamina = Mathf.Clamp(stamina, 0f, 3f);
         sprintCooldown = Mathf.Clamp(sprintCooldown, 0f, 3f);
 
         Vector3 cameraPosition = cameraTransform.localPosition;
-        cameraPosition.y = 0.6666667f
-                        + (sprinting ? -0.2f : 0f);
-        cameraTransform.localPosition = cameraPosition;
+        Vector3 targetPosition = new(cameraPosition.x, 0.6666667f - (sprinting ? 0.2f : 0f), cameraPosition.z);
+        cameraTransform.localPosition = Vector3.MoveTowards(cameraPosition, targetPosition, 4 * Time.deltaTime);;
     }
 }
