@@ -11,7 +11,7 @@ public class Player : MonoBehaviour
     private float cameraPitch = 0;
     private float lookSensitivity = 0.3f;
     private bool sprintButtonPressed = false;
-    [SerializeField] private float stamina = 3.0f;
+    [SerializeField] private float stamina = 0.75f;
     [SerializeField] private float sprintCooldown = 0.0f;
     [SerializeField] private float walkSpeed = 10.0f;
     [SerializeField] private float sprintSpeed = 20.0f;
@@ -30,7 +30,7 @@ public class Player : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        isGrounded = () => transform.position.y <= 2.1;
+        isGrounded = () => transform.position.y <= 2.2;
     }
 
     // Update is called once per frame
@@ -94,16 +94,15 @@ public class Player : MonoBehaviour
             stamina -= Time.deltaTime;
         } else
         {
-            sprintCooldown = 3 - stamina;
+            sprintCooldown = (1.5f - stamina) * 4;
             moveSpeed = walkSpeed;
             stamina += Time.deltaTime;
-            sprintCooldown -= Time.deltaTime;
         }
-        stamina = Mathf.Clamp(stamina, 0f, 3f);
+        stamina = Mathf.Clamp(stamina, 0f, 1.5f);
         sprintCooldown = Mathf.Clamp(sprintCooldown, 0f, 3f);
 
         Vector3 cameraPosition = cameraTransform.localPosition;
         Vector3 targetPosition = new(cameraPosition.x, (body.position.y - 1.3333333f) - (sprinting ? 0.2f : 0f), cameraPosition.z);
-        cameraTransform.localPosition = Vector3.MoveTowards(cameraPosition, targetPosition, 4 * Time.deltaTime);;
+        cameraTransform.localPosition = Vector3.MoveTowards(cameraPosition, targetPosition, 4 * Time.deltaTime);
     }
 }
