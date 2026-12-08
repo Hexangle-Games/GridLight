@@ -22,7 +22,7 @@ public class Tile : MonoBehaviour
 
     public static Vector3 pos(float x, float z)
     {
-        return new(x, -4.3f, z);
+        return new(x, -4.49f, z);
     }
 
     public void on(bool danger)
