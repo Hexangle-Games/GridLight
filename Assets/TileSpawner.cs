@@ -6,16 +6,18 @@ public class TileSpawner : MonoBehaviour
 
     [SerializeField] private Tile tilePrefab;
 
-    private readonly Tile[][] tiles = new Tile[10][];
+    private readonly Tile[,] tiles = new Tile[7, 7];
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        for (int row = 1, x = 5; row <= 10; row++, x += 5)
+        for (float row = 0, x = -13.5f; row < 7; row++, x += 4.5f)
         {
-            for (int col = 1, z = 5; col <= 10; col++, z+=5)
+            for (float col = 0, z = -13.5f; col < 7; col++, z += 4.5f)
             {
-                tiles[row][col] = spawnTile(x, z);
+                tiles[(int) row, (int) col] = spawnTile(x, z);
+                if (Random.Range(0f, 1f) < 0.5f)  tiles[(int) row, (int) col].on(false);
+                else if (Random.Range(0f, 1f) < 0.5f) tiles[(int) row, (int) col].on(true);
             }
         }
     }
@@ -26,7 +28,7 @@ public class TileSpawner : MonoBehaviour
         
     }
 
-    private Tile spawnTile(int x, int z)
+    private Tile spawnTile(float x, float z)
     {
         Tile tile = Instantiate(
             tilePrefab,
@@ -36,4 +38,6 @@ public class TileSpawner : MonoBehaviour
         tile.off();
         return tile;
     }
+
+
 }

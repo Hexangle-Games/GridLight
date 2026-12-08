@@ -30,7 +30,7 @@ public class Player : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        isGrounded = () => transform.position.y <= 2.2;
+        isGrounded = () => transform.position.y <= 2.2f;
     }
 
     // Update is called once per frame
