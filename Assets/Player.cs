@@ -9,7 +9,7 @@ public class Player : MonoBehaviour
     private Rigidbody body;
     private Transform cameraTransform;
     private float cameraPitch = 0;
-    private float lookSensitivity = 0.3f;
+    private const float lookSensitivity = 0.3f;
     private bool sprintButtonPressed = false;
     [SerializeField] private float stamina = 0.75f;
     [SerializeField] private float sprintCooldown = 0.0f;
