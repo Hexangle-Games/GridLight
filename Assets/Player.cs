@@ -94,11 +94,11 @@ public class Player : MonoBehaviour
             stamina -= Time.deltaTime;
         } else
         {
-            sprintCooldown = (1.5f - stamina) * 4;
+            sprintCooldown = (0.75f - stamina) * 4;
             moveSpeed = walkSpeed;
             stamina += Time.deltaTime;
         }
-        stamina = Mathf.Clamp(stamina, 0f, 1.5f);
+        stamina = Mathf.Clamp(stamina, 0f, 0.75f);
         sprintCooldown = Mathf.Clamp(sprintCooldown, 0f, 3f);
 
         Vector3 cameraPosition = cameraTransform.localPosition;
