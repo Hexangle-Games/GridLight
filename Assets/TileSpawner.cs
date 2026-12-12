@@ -14,7 +14,7 @@ public class TileSpawner : MonoBehaviour
     {
         for (float row = 0, x = -13.5f; row < 7; row++, x += 4.5f)
         {
-            for (float col = 0, z = -13.5f; col < 7; col++, z += 4.5f)
+            for (float col = 0, z = -13.5f; col < tiles.GetLength(1); col++, z += 4.5f)
             {
                 tiles[(int) row, (int) col] = spawnTile(x, z);
                 if (Random.Range(0f, 1f) < 0.1f)  tiles[(int) row, (int) col].on(false);
@@ -41,79 +41,87 @@ public class TileSpawner : MonoBehaviour
 
     private async Awaitable rowsInSeriesUpDown()
     {
-        for (int row = 0; row < 8; row++)
+        for (int row = 0; row < tiles.GetLength(0); row++)
         {
-            int prevRow = row - 1;
-            for (int col = 0; col < 7; col++)
+            for (int col = 0; col < tiles.GetLength(1); col++)
             {
-                if (row >= 0 && row < tiles.GetLength(0) && !tiles[row, col].isOnAndSafe()) tiles[row, col].on(true);
-                if (prevRow >= 0 && prevRow < tiles.GetLength(0) && !tiles[prevRow, col].isOnAndSafe()) tiles[prevRow, col].off();
+                if (!tiles[row, col].isOnAndSafe()) tiles[row, col].on(true);
             }
             await Awaitable.WaitForSecondsAsync(0.4f);
+            for (int col = 0; col < tiles.GetLength(1); col++)
+            {
+                if (tiles[row, col].isOnAndDanger()) tiles[row, col].off();
+            }
         }
     }
 
     private async Awaitable rowsInSeriesDownUp()
     {
-        for (int row = 7; row >= -1; row--)
+        for (int row = tiles.GetLength(0) - 1; row > 0; row--)
         {
-            int prevRow = row + 1;
-            for (int col = 0; col < 7; col++)
+            for (int col = 0; col < tiles.GetLength(1); col++)
             {
-                if (row >= 0 && row < tiles.GetLength(0) && !tiles[row, col].isOnAndSafe()) tiles[row, col].on(true);
-                if (prevRow >= 0 && prevRow < tiles.GetLength(0) && !tiles[prevRow, col].isOnAndSafe()) tiles[prevRow, col].off();
+                if (!tiles[row, col].isOnAndSafe()) tiles[row, col].on(true);
             }
             await Awaitable.WaitForSecondsAsync(0.4f);
+            for (int col = 0; col < tiles.GetLength(1); col++)
+            {
+                if (tiles[row, col].isOnAndDanger()) tiles[row, col].off();
+            }
         }
     }
 
     private async Awaitable rowsInSeriesLeftRight()
     {
-        for (int col = 0; col < 8; col++)
+        for (int col = 0; col < tiles.GetLength(1); col++)
         {
-            int prevCol = col - 1;
-            for (int row = 0; row < 7; row++)
+            for (int row = 0; row < tiles.GetLength(0); row++)
             {
-                if (col >= 0 && col < tiles.GetLength(1) && !tiles[row, col].isOnAndSafe()) tiles[row, col].on(true);
-                if (prevCol >= 0 && prevCol < tiles.GetLength(1) && !tiles[row, prevCol].isOnAndSafe()) tiles[row, prevCol].off();
+                if (!tiles[row, col].isOnAndSafe()) tiles[row, col].on(true);
             }
             await Awaitable.WaitForSecondsAsync(0.4f);
+            for (int row = 0; row < tiles.GetLength(0); row++)
+            {
+                if (tiles[row, col].isOnAndDanger()) tiles[row, col].off();
+            }
         }
     }
 
     private async Awaitable rowsInSeriesRightLeft()
     {
-        for (int col = 7; col >= -1; col--)
+        for (int col = tiles.GetLength(1) - 1; col > 0; col--)
         {
-            int prevCol = col + 1;
-            for (int row = 0; row < 7; row++)
+            for (int row = 0; row < tiles.GetLength(0); row++)
             {
-                if (col >= 0 && col < tiles.GetLength(0) && !tiles[row, col].isOnAndSafe()) tiles[row, col].on(true);
-                if (prevCol >= 0 && prevCol < tiles.GetLength(0) && !tiles[row, prevCol].isOnAndSafe()) tiles[row, prevCol].off();
+                if (!tiles[row, col].isOnAndSafe()) tiles[row, col].on(true);
             }
             await Awaitable.WaitForSecondsAsync(0.4f);
+            for (int row = 0; row < tiles.GetLength(0); row++)
+            {
+                if (tiles[row, col].isOnAndDanger()) tiles[row, col].off();
+            }
         }
     }
+
+    // private async Awaitable snakeRows()
+    // {
+    //    for (int row = 0; row < )
+    // }
 
     private async void generateRedTiles()
     {
         int methodToRun = Random.Range(0, 4);
         running = true;
-        switch (methodToRun)
+        await (methodToRun switch
         {
-            case 0:
-                await rowsInSeriesUpDown();
-                break;
-            case 1:
-                await rowsInSeriesDownUp();
-                break;
-            case 2:
-                await rowsInSeriesLeftRight();
-                break;
-            case 3:
-                await rowsInSeriesRightLeft();
-                break;
-        }
+            0 => rowsInSeriesUpDown(),
+            1 => rowsInSeriesDownUp(),
+            2 => rowsInSeriesLeftRight(),
+            3 => rowsInSeriesRightLeft(),
+            // 4 => snakeRows(),
+            _ => Awaitable.WaitForSecondsAsync(0)
+        });
+        await Awaitable.WaitForSecondsAsync(1);
         running = false;
     }
 
