@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 
 public class TileSpawner : MonoBehaviour
@@ -127,12 +128,16 @@ public class TileSpawner : MonoBehaviour
                 await rowsInSeriesRightLeft();
                 break;
             case 4:
-                _ = rowsInSeriesUpDown();
-                await rowsInSeriesDownUp();
+                Awaitable a = rowsInSeriesUpDown();
+                Awaitable b =  rowsInSeriesDownUp();
+                await a;
+                await b;
                 break;
             case 5:
-                _ = rowsInSeriesLeftRight();
-                await rowsInSeriesRightLeft();
+                a = rowsInSeriesLeftRight();
+                b =  rowsInSeriesRightLeft();
+                await a;
+                await b;
                 break;
         }
         await Awaitable.WaitForSecondsAsync(1.5f);
