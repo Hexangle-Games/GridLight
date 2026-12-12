@@ -57,7 +57,7 @@ public class TileSpawner : MonoBehaviour
 
     private async Awaitable rowsInSeriesDownUp()
     {
-        for (int row = tiles.GetLength(0) - 1; row > 0; row--)
+        for (int row = tiles.GetLength(0) - 1; row >= 0; row--)
         {
             for (int col = 0; col < tiles.GetLength(1); col++)
             {
@@ -89,7 +89,7 @@ public class TileSpawner : MonoBehaviour
 
     private async Awaitable rowsInSeriesRightLeft()
     {
-        for (int col = tiles.GetLength(1) - 1; col > 0; col--)
+        for (int col = tiles.GetLength(1) - 1; col >= 0; col--)
         {
             for (int row = 0; row < tiles.GetLength(0); row++)
             {
@@ -110,18 +110,32 @@ public class TileSpawner : MonoBehaviour
 
     private async void generateRedTiles()
     {
-        int methodToRun = Random.Range(0, 4);
+        int methodToRun = Random.Range(0, 6);
         running = true;
-        await (methodToRun switch
+        switch (methodToRun)
         {
-            0 => rowsInSeriesUpDown(),
-            1 => rowsInSeriesDownUp(),
-            2 => rowsInSeriesLeftRight(),
-            3 => rowsInSeriesRightLeft(),
-            // 4 => snakeRows(),
-            _ => Awaitable.WaitForSecondsAsync(0)
-        });
-        await Awaitable.WaitForSecondsAsync(1);
+            case 0:
+                await rowsInSeriesUpDown();
+                break;
+            case 1:
+                await rowsInSeriesDownUp();
+                break;
+            case 2:
+                await rowsInSeriesLeftRight();
+                break;
+            case 3:
+                await rowsInSeriesRightLeft();
+                break;
+            case 4:
+                _ = rowsInSeriesUpDown();
+                await rowsInSeriesDownUp();
+                break;
+            case 5:
+                _ = rowsInSeriesLeftRight();
+                await rowsInSeriesRightLeft();
+                break;
+        }
+        await Awaitable.WaitForSecondsAsync(1.5f);
         running = false;
     }
 
