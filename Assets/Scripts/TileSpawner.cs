@@ -1,13 +1,14 @@
 using System;
 using System.Threading.Tasks;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class TileSpawner : MonoBehaviour
 {
 
     [SerializeField] private Tile tilePrefab;
 
-    private readonly Tile[,] tiles = new Tile[7, 7];
+    public static readonly Tile[,] tiles = new Tile[7, 7];
 
     private bool running = false;
 
@@ -19,7 +20,7 @@ public class TileSpawner : MonoBehaviour
             for (float col = 0, z = -13.5f; col < tiles.GetLength(1); col++, z += 4.5f)
             {
                 tiles[(int) row, (int) col] = spawnTile(x, z);
-                if (UnityEngine.Random.Range(0f, 1f) < 0.1f)  tiles[(int) row, (int) col].on(false);
+                if (Random.Range(0f, 1f) < 0.1f)  tiles[(int) row, (int) col].on(false);
             }
         }
     }
@@ -235,7 +236,7 @@ public class TileSpawner : MonoBehaviour
 
     private async void generateRedTiles()
     {
-        int methodToRun = UnityEngine.Random.Range(0, 7);
+        int methodToRun = Random.Range(0, 7);
         running = true;
         switch (methodToRun)
         {

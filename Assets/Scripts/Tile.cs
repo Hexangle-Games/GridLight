@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Renderer))]
@@ -25,6 +26,11 @@ public class Tile : MonoBehaviour
         return new(x, -4.49f, z);
     }
 
+    public Vector2 getPos()
+    {
+        return new(transform.position.x, transform.position.z);
+    }
+
     public void on(bool danger)
     {
         light.EnableKeyword("_EMISSION");
@@ -35,9 +41,8 @@ public class Tile : MonoBehaviour
         }
         else
         {
-            Color colour = Random.ColorHSV();
-            while (colour.r > 0.6 || (colour.g < 0.8 && colour.b < 0.8)) colour = Random.ColorHSV();
-            colour.a = 1;
+            Color colour;
+            while ((colour = Random.ColorHSV().WithAlpha(1)) is { r: > 0.6f } or { g: < 0.8f, b: < 0.8f }) {};
             light.SetColor("_EmissionColor", colour);
             status = "ON_SAFE";
         }

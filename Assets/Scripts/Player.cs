@@ -1,7 +1,11 @@
 using System;
+using System.Numerics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using Quaternion = UnityEngine.Quaternion;
+using Vector2 = UnityEngine.Vector2;
+using Vector3 = UnityEngine.Vector3;
 
 [RequireComponent(typeof(Renderer), typeof(Rigidbody))]
 public class Player : MonoBehaviour
@@ -105,4 +109,20 @@ public class Player : MonoBehaviour
         Vector3 targetPosition = new(cameraPosition.x, (body.position.y - 1.3333333f) - (sprinting ? 0.2f : 0f), cameraPosition.z);
         cameraTransform.localPosition = Vector3.MoveTowards(cameraPosition, targetPosition, 4 * Time.deltaTime);
     }
+
+    private Tile getClosestTileToPlayer()
+    {
+        object[] closestTile = {Double.PositiveInfinity, null};
+        foreach (Tile tile in TileSpawner.tiles)
+        {
+            double distance = UnityEngine.Vector2.Distance(new(transform.position.x, transform.position.z), tile.getPos());
+            if (distance < (double) closestTile[0])
+            {
+                closestTile[0] = distance;
+                closestTile[1] = tile;
+            }
+        }
+        return (Tile) closestTile[1];
+    }
+
 }
