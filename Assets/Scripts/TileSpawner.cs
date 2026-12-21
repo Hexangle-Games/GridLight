@@ -8,6 +8,8 @@ public class TileSpawner : MonoBehaviour
 
     [SerializeField] private Tile tilePrefab;
 
+    [SerializeField] private Player player;
+
     public static readonly Tile[,] tiles = new Tile[7, 7];
 
     private bool running = false;
@@ -20,15 +22,50 @@ public class TileSpawner : MonoBehaviour
             for (float col = 0, z = -13.5f; col < tiles.GetLength(1); col++, z += 4.5f)
             {
                 tiles[(int) row, (int) col] = spawnTile(x, z);
-                if (Random.Range(0f, 1f) < 0.1f)  tiles[(int) row, (int) col].on(false);
             }
         }
+        spawnNewSafeTiles();
     }
 
     // Update is called once per frame
     void Update()
     {
         if (!running) generateRedTiles();
+        
+        Tile closestTile = player.getClosestTileToPlayer();
+        if (closestTile.isOnAndDanger() && player.isGrounded())
+        {
+            gameOver();
+
+        } else if (closestTile.isOnAndSafe() && player.isGrounded())
+        {
+            Score.addScore();
+            closestTile.off();
+            spawnNewSafeTiles();
+        }
+    }
+
+    private void spawnNewSafeTiles()
+    {
+        bool noSafeTiles = true;
+        do
+        {
+            int tilesSpawned = 0;
+            for (int row = 0; row < 7; row++)
+            {
+                for (int col = 0; col < tiles.GetLength(1); col++)
+                {
+                    Tile currentTile = tiles[row, col];
+                    if (Random.Range(0f, 1f) < 0.05f && currentTile.isOff()) {
+                        currentTile.on(false);
+                        tilesSpawned++;
+                    }
+                    if (currentTile.isOnAndSafe()) noSafeTiles = false;
+                }
+                if (tilesSpawned >= 2) break;
+            }
+        } while (noSafeTiles);
+        
     }
 
     private Tile spawnTile(float x, float z)
@@ -236,7 +273,7 @@ public class TileSpawner : MonoBehaviour
 
     private async void generateRedTiles()
     {
-        int methodToRun = Random.Range(0, 7);
+        int methodToRun = Random.Range(0, 9);
         running = true;
         switch (methodToRun)
         {
@@ -261,10 +298,20 @@ public class TileSpawner : MonoBehaviour
             case 6:
                 await snakeRows();
                 break;
+            case 7:
+                await Task.WhenAll(rowsInSeriesDownUp(), rowsInSeriesRightLeft());
+                break;
+            case 8:
+                await Task.WhenAll(rowsInSeriesUpDown(), rowsInSeriesLeftRight());
+                break;
         }
         await Awaitable.WaitForSecondsAsync(1.5f);
         running = false;
     }
 
 
+    private void gameOver()
+    {
+        
+    }
 }

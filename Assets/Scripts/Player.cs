@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -22,7 +23,7 @@ public class Player : MonoBehaviour
     [SerializeField] private float moveSpeed = 10.0f;
     [SerializeField] private float jumpSpeed = 10.0f;
 
-    private Func<bool> isGrounded;
+    public Func<bool> isGrounded {get; private set;}
     private Vector2 moveInput;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -64,7 +65,7 @@ public class Player : MonoBehaviour
         transform.Rotate(0f, lookInput.x * lookSensitivity, 0f);
 
         cameraPitch -= lookInput.y * lookSensitivity;
-        cameraPitch = Mathf.Clamp(cameraPitch, -80f, 80f);
+        cameraPitch = Mathf.Clamp(cameraPitch, -90f, 75f);
 
         cameraTransform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
@@ -110,12 +111,12 @@ public class Player : MonoBehaviour
         cameraTransform.localPosition = Vector3.MoveTowards(cameraPosition, targetPosition, 4 * Time.deltaTime);
     }
 
-    private Tile getClosestTileToPlayer()
+    public Tile getClosestTileToPlayer()
     {
-        object[] closestTile = {Double.PositiveInfinity, null};
+        object[] closestTile = {double.PositiveInfinity, null};
         foreach (Tile tile in TileSpawner.tiles)
         {
-            double distance = UnityEngine.Vector2.Distance(new(transform.position.x, transform.position.z), tile.getPos());
+            double distance = Vector2.Distance(new(transform.position.x, transform.position.z), tile.getPos());
             if (distance < (double) closestTile[0])
             {
                 closestTile[0] = distance;
