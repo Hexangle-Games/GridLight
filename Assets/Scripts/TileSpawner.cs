@@ -35,7 +35,7 @@ public class TileSpawner : MonoBehaviour
         Tile closestTile = player.getClosestTileToPlayer();
         if (closestTile.isOnAndDanger() && player.isGrounded())
         {
-            gameOver();
+            Lives.loseLife();
 
         } else if (closestTile.isOnAndSafe() && player.isGrounded())
         {
@@ -56,7 +56,7 @@ public class TileSpawner : MonoBehaviour
                 for (int col = 0; col < tiles.GetLength(1); col++)
                 {
                     Tile currentTile = tiles[row, col];
-                    if (Random.Range(0f, 1f) < 0.05f && currentTile.isOff()) {
+                    if (Random.Range(0f, 1f) < 0.02f && currentTile.isOff()) {
                         currentTile.on(false);
                         tilesSpawned++;
                     }
@@ -310,8 +310,4 @@ public class TileSpawner : MonoBehaviour
     }
 
 
-    private void gameOver()
-    {
-        
-    }
 }

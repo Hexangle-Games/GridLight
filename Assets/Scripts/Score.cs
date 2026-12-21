@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+
+[RequireComponent(typeof(TextMeshPro))]
 public class Score : MonoBehaviour
 {
     [SerializeField] private const float distanceFromCamera = 1.0f;
