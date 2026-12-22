@@ -14,6 +14,8 @@ public class TileSpawner : MonoBehaviour
 
     private bool running = false;
 
+    private Tile lastDangerTileTouched;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,14 +37,21 @@ public class TileSpawner : MonoBehaviour
         Tile closestTile = player.getClosestTileToPlayer();
         if (closestTile.isOnAndDanger() && player.isGrounded())
         {
-            Lives.loseLife();
-
-        } else if (closestTile.isOnAndSafe() && player.isGrounded())
+            if (lastDangerTileTouched != closestTile)
+            {
+                Lives.loseLife();
+                lastDangerTileTouched = closestTile;
+            }
+        } else
         {
-            Score.addScore();
-            closestTile.off();
-            spawnNewSafeTiles();
-        }
+            lastDangerTileTouched = null;
+            if (closestTile.isOnAndSafe() && player.isGrounded())
+            {
+                Score.addScore();
+                closestTile.off();
+                spawnNewSafeTiles();
+            }
+        } 
     }
 
     private void spawnNewSafeTiles()
@@ -273,8 +282,9 @@ public class TileSpawner : MonoBehaviour
 
     private async void generateRedTiles()
     {
-        int methodToRun = Random.Range(0, 9);
         running = true;
+        int methodToRun = Random.Range(0, 9);
+        await Awaitable.WaitForSecondsAsync(1.5f);
         switch (methodToRun)
         {
             case 0:
@@ -305,7 +315,6 @@ public class TileSpawner : MonoBehaviour
                 await Task.WhenAll(rowsInSeriesUpDown(), rowsInSeriesLeftRight());
                 break;
         }
-        await Awaitable.WaitForSecondsAsync(1.5f);
         running = false;
     }
 

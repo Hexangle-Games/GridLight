@@ -26,12 +26,14 @@ public class Lives : MonoBehaviour
         Vector3 viewportPos = new(0.05f, 0.95f, safeDistance);
         transform.position = cam.ViewportToWorldPoint(viewportPos);
         transform.localScale = Vector3.one * scale;
+
+        text.text = "Lives: " + lives;
     }
 
     public static void loseLife()
     {
-        if (lives > 1) text.text = "Lives: " + --lives;
-        else gameOver();
+        if (lives == 1) gameOver();
+        else lives--;
     }
 
     private static void gameOver()
