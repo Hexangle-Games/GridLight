@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(TextMeshPro))]
 public class Lives : MonoBehaviour
@@ -38,6 +39,7 @@ public class Lives : MonoBehaviour
 
     private static void gameOver()
     {
-        
+        Cursor.visible = true;
+        SceneManager.LoadScene("Game Over");
     }
 }

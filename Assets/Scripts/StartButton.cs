@@ -17,6 +17,7 @@ public class StartButton : MonoBehaviour
 
     public void OnClick()
     {
+        Cursor.visible = false;
         SceneManager.LoadScene("Grid Room");
     }
 }
