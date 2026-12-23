@@ -22,7 +22,7 @@ public class TileSpawner : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
         for (float row = 0, x = -13.5f; row < 7; row++, x += 4.5f)
