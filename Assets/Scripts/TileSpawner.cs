@@ -1,8 +1,11 @@
-using System;
 using System.Threading.Tasks;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+
+/**
+* Script for spawning tiles, attached to ground
+*/
 public class TileSpawner : MonoBehaviour
 {
 
@@ -19,6 +22,9 @@ public class TileSpawner : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+
+        Cursor.visible = false;
+
         for (float row = 0, x = -13.5f; row < 7; row++, x += 4.5f)
         {
             for (float col = 0, z = -13.5f; col < tiles.GetLength(1); col++, z += 4.5f)

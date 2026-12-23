@@ -32,8 +32,6 @@ public class Player : MonoBehaviour
         GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.ShadowsOnly;
         body = GetComponent<Rigidbody>();
         cameraTransform = transform.GetChild(0);
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
 
         isGrounded = () => transform.position.y <= 2.2f;
     }

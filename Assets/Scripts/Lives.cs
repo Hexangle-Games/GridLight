@@ -16,6 +16,7 @@ public class Lives : MonoBehaviour
 
     void Start()
     {
+        resetLives();
         cam = GetComponentInParent<Camera>();
         text = GetComponent<TextMeshPro>();
         text.text = "Lives: 3";
@@ -37,9 +38,15 @@ public class Lives : MonoBehaviour
         else lives--;
     }
 
+    private static void resetLives()
+    {
+        lives = 3;
+    }
+
     private static void gameOver()
     {
         Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.Confined;
         SceneManager.LoadScene("Game Over");
     }
 }
