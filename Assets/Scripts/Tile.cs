@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(Renderer))]
@@ -7,12 +6,12 @@ public class Tile : MonoBehaviour
 
     private string status = "OFF";
 
-    private new Material light;
+    private Material lightMaterial;
 
     void Awake()
     {
-        light = GetComponent<Renderer>().material;
-        light.DisableKeyword("_EMISSION");
+        lightMaterial = GetComponent<Renderer>().material;
+        lightMaterial.DisableKeyword("_EMISSION");
     }
 
     // Update is called once per frame
@@ -33,17 +32,21 @@ public class Tile : MonoBehaviour
 
     public void on(bool danger)
     {
-        light.EnableKeyword("_EMISSION");
+        lightMaterial.EnableKeyword("_EMISSION");
         if (danger)
         {
-            light.SetColor("_EmissionColor", Color.red);
+            lightMaterial.SetColor("_EmissionColor", Color.red);
             status = "ON_DANGER";
         }
         else
         {
             Color colour;
-            while ((colour = Random.ColorHSV().WithAlpha(1)) is { r: > 0.6f } or { g: < 0.8f, b: < 0.8f }) {};
-            light.SetColor("_EmissionColor", colour);
+            do
+            {
+                colour = Random.ColorHSV();
+                colour.a = 1f;
+            } while (colour.r > 0.6f || (colour.g < 0.8f && colour.b < 0.8f));
+            lightMaterial.SetColor("_EmissionColor", colour);
             status = "ON_SAFE";
         }
         
@@ -51,8 +54,8 @@ public class Tile : MonoBehaviour
 
     public void off()
     {
-        light.DisableKeyword("_EMISSION");
-        light.SetColor("_BaseColor", Color.black);
+        lightMaterial.DisableKeyword("_EMISSION");
+        lightMaterial.SetColor("_BaseColor", Color.black);
         status = "OFF";
     }
 
