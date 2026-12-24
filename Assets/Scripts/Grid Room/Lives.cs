@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-[RequireComponent(typeof(TextMeshPro))]
+[RequireComponent(typeof(TextMeshPro), typeof(AudioSource))]
 public class Lives : MonoBehaviour
 {
     [SerializeField] private const float distanceFromCamera = 1.0f;
@@ -12,13 +12,17 @@ public class Lives : MonoBehaviour
     private static int lives = 3;
 
 
-    private Camera cam;
+    private static Camera cam;
+
+    private static AudioSource damageSound;
 
     void Start()
     {
         resetLives();
         cam = GetComponentInParent<Camera>();
         text = GetComponent<TextMeshPro>();
+        damageSound = GetComponent<AudioSource>();
+        damageSound.Stop();
         text.text = "Lives: 3";
     }
 
@@ -34,6 +38,7 @@ public class Lives : MonoBehaviour
 
     public static void loseLife()
     {
+        damageSound.PlayOneShot(damageSound.clip, 10.0f);
         if (lives == 1) gameOver();
         else lives--;
     }
