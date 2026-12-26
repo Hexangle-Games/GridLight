@@ -32,4 +32,9 @@ public class Score : MonoBehaviour
     {
         text.text = "Score: " + ++score;
     }
+
+    public static int getScore()
+    {
+        return score;
+    }
 }
