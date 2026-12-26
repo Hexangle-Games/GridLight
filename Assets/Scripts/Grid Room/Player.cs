@@ -11,6 +11,8 @@ using Vector3 = UnityEngine.Vector3;
 [RequireComponent(typeof(Renderer), typeof(Rigidbody))]
 public class Player : MonoBehaviour
 {
+
+    public bool DEVTOOLS = false;
     private Rigidbody body;
     private Transform cameraTransform;
     private float cameraPitch = 0;
@@ -31,9 +33,26 @@ public class Player : MonoBehaviour
     {
         GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.ShadowsOnly;
         body = GetComponent<Rigidbody>();
+        body.useGravity = true;
         cameraTransform = transform.GetChild(0);
 
         isGrounded = () => transform.position.y <= 2.2f;
+    }
+
+    void Update()
+    {
+        if (DEVTOOLS)
+        {
+            body.useGravity = false;
+            if (Keyboard.current.spaceKey.isPressed)
+            {
+                body.position = new Vector3(body.position.x, body.position.y + 1, body.position.z);
+            }
+            if (Keyboard.current.ctrlKey.isPressed)
+            {
+                body.position = new Vector3(body.position.x, body.position.y - 1, body.position.z);
+            }
+        }
     }
 
     // Update is called once per frame
@@ -85,7 +104,7 @@ public class Player : MonoBehaviour
         velocity.z = direction.z * moveSpeed;
 
         body.linearVelocity = velocity;
-        body.AddForce(Physics.gravity * 2, ForceMode.Acceleration);
+        if (!DEVTOOLS) body.AddForce(Physics.gravity * 2, ForceMode.Acceleration);
     }
 
     private void handleSprint()
